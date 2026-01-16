@@ -1,20 +1,58 @@
 package hk.bbnj.findi
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import org.osmdroid.config.Configuration
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var seattleMap: MapView
+    private lateinit var manhattanMap: MapView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        Configuration.getInstance().userAgentValue = packageName
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        seattleMap = findViewById(R.id.map_seattle)
+        manhattanMap = findViewById(R.id.map_manhattan)
+
+        configureMap(
+            mapView = seattleMap,
+            center = GeoPoint(47.6062, -122.3321),
+            title = "Downtown Seattle"
+        )
+        configureMap(
+            mapView = manhattanMap,
+            center = GeoPoint(40.7580, -73.9855),
+            title = "Downtown Manhattan"
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        seattleMap.onResume()
+        manhattanMap.onResume()
+    }
+
+    override fun onPause() {
+        manhattanMap.onPause()
+        seattleMap.onPause()
+        super.onPause()
+    }
+
+    private fun configureMap(mapView: MapView, center: GeoPoint, title: String) {
+        mapView.setMultiTouchControls(true)
+        mapView.controller.setZoom(14.0)
+        mapView.controller.setCenter(center)
+
+        val marker = Marker(mapView).apply {
+            position = center
+            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+            this.title = title
         }
+        mapView.overlays.add(marker)
     }
 }
