@@ -24,6 +24,11 @@
             android:text="Reset" />
     </FrameLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:background="#222222" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
