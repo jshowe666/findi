@@ -1,5 +1,7 @@
 package hk.bbnj.findi
 
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import org.osmdroid.config.Configuration
@@ -56,6 +58,7 @@ class MainActivity : AppCompatActivity() {
         mapView.setMultiTouchControls(true)
         mapView.controller.setZoom(14.0)
         mapView.controller.setCenter(center)
+        applySnesStyle(mapView)
 
         val marker = Marker(mapView).apply {
             position = center
@@ -63,5 +66,22 @@ class MainActivity : AppCompatActivity() {
             this.title = title
         }
         mapView.overlays.add(marker)
+    }
+
+    private fun applySnesStyle(mapView: MapView) {
+        val tilesOverlay = mapView.overlayManager.tilesOverlay ?: return
+        val saturationMatrix = ColorMatrix().apply {
+            setSaturation(1.6f)
+        }
+        val tintMatrix = ColorMatrix(
+            floatArrayOf(
+                1.2f, 0f, 0f, 0f, 10f,
+                0f, 1.15f, 0f, 0f, 20f,
+                0f, 0f, 1.35f, 0f, 30f,
+                0f, 0f, 0f, 1f, 0f
+            )
+        )
+        saturationMatrix.postConcat(tintMatrix)
+        tilesOverlay.setColorFilter(ColorMatrixColorFilter(saturationMatrix))
     }
 }
