@@ -10,6 +10,8 @@ import org.osmdroid.views.overlay.Marker
 class MainActivity : AppCompatActivity() {
     private lateinit var seattleMap: MapView
     private lateinit var manhattanMap: MapView
+    private val seattleCenter = GeoPoint(47.6062, -122.3321)
+    private val manhattanCenter = GeoPoint(40.7580, -73.9855)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,14 +23,21 @@ class MainActivity : AppCompatActivity() {
 
         configureMap(
             mapView = seattleMap,
-            center = GeoPoint(47.6062, -122.3321),
+            center = seattleCenter,
             title = "Downtown Seattle"
         )
         configureMap(
             mapView = manhattanMap,
-            center = GeoPoint(40.7580, -73.9855),
+            center = manhattanCenter,
             title = "Downtown Manhattan"
         )
+
+        findViewById<android.view.View>(R.id.reset_seattle).setOnClickListener {
+            seattleMap.controller.setCenter(seattleCenter)
+        }
+        findViewById<android.view.View>(R.id.reset_manhattan).setOnClickListener {
+            manhattanMap.controller.setCenter(manhattanCenter)
+        }
     }
 
     override fun onResume() {
